@@ -373,10 +373,19 @@ h2 {
 /* 8. Products: tarjetas tipo empaque (franja blanca central flanqueada por hojas) */
 #productos h2 { margin-top: 0; }
 
+/* 4 productos: 1 columna en móvil, 2×2 en tablet y 4 en fila en escritorio
+   (sin auto-fit: evita que la cuarta tarjeta quede sola en una fila) */
 .products-grid {
   display: grid;
   gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+@media (min-width: 40rem) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 70rem) {
+  .products-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
 .card {
